@@ -130,3 +130,25 @@ variable "vaultwarden_admin_token_argon2" {
     error_message = "vaultwarden_admin_token_argon2 must be an Argon2 PHC string (starting with $argon2), not a plain token."
   }
 }
+
+variable "vaultwarden_sso_client_id" {
+  description = "Google OAuth client ID for Vaultwarden SSO (Google Cloud console, langburd.com org). Stored in OCI Vault as vaultwarden-sso-client-id."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = endswith(var.vaultwarden_sso_client_id, ".apps.googleusercontent.com")
+    error_message = "vaultwarden_sso_client_id must be a Google OAuth client ID ending with .apps.googleusercontent.com."
+  }
+}
+
+variable "vaultwarden_sso_client_secret" {
+  description = "Google OAuth client secret for Vaultwarden SSO. Stored in OCI Vault as vaultwarden-sso-client-secret."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.vaultwarden_sso_client_secret) > 0
+    error_message = "vaultwarden_sso_client_secret must not be empty."
+  }
+}
