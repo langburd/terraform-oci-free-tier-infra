@@ -34,5 +34,13 @@ module "vaultwarden_secrets" {
       content     = module.vaultwarden_s3_user.secret_access_key
       description = "OCI Customer Secret Key secret for the Vaultwarden data bucket."
     }
+    vaultwarden-sso-client-id = {
+      content     = var.vaultwarden_sso_client_id
+      description = "Google OAuth client ID for Vaultwarden SSO (SSO_CLIENT_ID)."
+    }
+    vaultwarden-sso-client-secret = {
+      content     = var.vaultwarden_sso_client_secret
+      description = "Google OAuth client secret for Vaultwarden SSO (SSO_CLIENT_SECRET)."
+    }
   }
 }
