@@ -152,3 +152,25 @@ variable "vaultwarden_sso_client_secret" {
     error_message = "vaultwarden_sso_client_secret must not be empty."
   }
 }
+
+variable "vaultwarden_smtp_username" {
+  description = "Brevo SMTP login for Vaultwarden (…@smtp-brevo.com). Stored in OCI Vault as vaultwarden-smtp-username."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.vaultwarden_smtp_username) > 0
+    error_message = "vaultwarden_smtp_username must not be empty."
+  }
+}
+
+variable "vaultwarden_smtp_password" {
+  description = "Brevo SMTP key for Vaultwarden. Stored in OCI Vault as vaultwarden-smtp-password."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.vaultwarden_smtp_password) > 0
+    error_message = "vaultwarden_smtp_password must not be empty."
+  }
+}
