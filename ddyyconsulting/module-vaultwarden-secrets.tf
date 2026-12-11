@@ -42,5 +42,13 @@ module "vaultwarden_secrets" {
       content     = var.vaultwarden_sso_client_secret
       description = "Google OAuth client secret for Vaultwarden SSO (SSO_CLIENT_SECRET)."
     }
+    vaultwarden-smtp-password = {
+      content     = var.vaultwarden_smtp_password
+      description = "Brevo SMTP key for Vaultwarden (SMTP_PASSWORD)."
+    }
+    vaultwarden-smtp-username = {
+      content     = var.vaultwarden_smtp_username
+      description = "Brevo SMTP login for Vaultwarden (SMTP_USERNAME)."
+    }
   }
 }
