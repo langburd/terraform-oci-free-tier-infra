@@ -120,6 +120,17 @@ variable "argocd_admin_password_mtime" {
   }
 }
 
+variable "argocd_notifications_slack_token" {
+  description = "Slack bot token (xoxb-...) of the ArgoCD app in the ddyy workspace, scope chat:write. Stored in OCI Vault as argocd-notifications-slack-token."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = startswith(var.argocd_notifications_slack_token, "xoxb-")
+    error_message = "argocd_notifications_slack_token must be a Slack bot token (starting with xoxb-)."
+  }
+}
+
 variable "vaultwarden_admin_token_argon2" {
   description = "Argon2 PHC hash of the Vaultwarden admin panel token (generate with `vaultwarden hash` or `argon2`). Stored in OCI Vault as vaultwarden-admin-token."
   type        = string
