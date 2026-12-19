@@ -195,6 +195,7 @@ synced into Kubernetes by External Secrets Operator (ESO) using the `langburd/gi
 | `cert-manager-cloudflare-api-token` | `TF_VAR_certmanager_cf_token` | `cloudflare-api-token-eso` (cert-manager namespace) |
 | `argocd-admin-password-bcrypt` | `TF_VAR_argocd_admin_password_bcrypt` | `argocd-secret` (merged by ExternalSecret) |
 | `argocd-admin-password-mtime` | `argocd_admin_password_mtime` (default `2026-06-27T00:00:00Z`) | `argocd-secret` (merged by ExternalSecret) |
+| `argocd-notifications-slack-token` | `TF_VAR_argocd_notifications_slack_token` | `argocd-notifications-secret` key `slack-token` (argocd namespace) |
 
 Generate the bcrypt hash with:
 
