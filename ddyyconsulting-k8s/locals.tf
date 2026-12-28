@@ -31,6 +31,6 @@ locals {
   }
 
   chart_versions = {
-    argocd = "10.20.13" # confirm: helm search repo argo/argo-cd
+    argocd = "10.20.14" # confirm: helm search repo argo/argo-cd
   }
 }
